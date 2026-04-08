@@ -1,0 +1,476 @@
+// 竞赛数据库
+const competitionsData = [
+    // ============ 🌍 国际顶级赛事 ============
+    {
+        id: 1,
+        category: 'international',
+        name_cn: 'CFA投资分析挑战赛',
+        name_en: 'CFA Institute Research Challenge',
+        organizer: 'CFA Institute（特许金融分析师协会）',
+        audience: ['大学生'],
+        area: '国际',
+        type: ['股票研报', '投资分析'],
+        organizer_type: '协会',
+        rating: 'S',
+        description: '全球最具影响力的学生金融赛事，被誉为"投资分析奥林匹克"',
+        details: `
+            <strong>赛事周期：</strong>每年9月-5月<br/>
+            <strong>参赛流程：</strong>
+            <ol>
+                <li>地区选拔赛（中国大陆区、亚太区等）</li>
+                <li>撰写英文股票分析报告</li>
+                <li>现场英文路演答辩</li>
+                <li>全球总决赛</li>
+            </ol>
+            <strong>核心要求：</strong>
+            <ul>
+                <li>深入财务分析和估值建模</li>
+                <li>英文报告撰写（专业投研水平）</li>
+                <li>团队组织（3-5人）</li>
+                <li>职业素养和伦理规范</li>
+            </ul>
+            <strong>参赛高校：</strong>清华、北大、复旦、上交、中山、港大等<br/>
+            <strong>奖励：</strong>全球总冠军团队获国际认可、求职加分、行业人脉<br/>
+            <strong>官方链接：</strong><a href="https://www.cfainstitute.org/en/societies/challenge" target="_blank">CFA Research Challenge</a>
+        `,
+        official_link: 'https://www.cfainstitute.org/en/societies/challenge',
+        recommended: true
+    },
+
+    {
+        id: 2,
+        category: 'international',
+        name_cn: 'AIF/SWIFT全球投资竞赛',
+        name_en: 'AIF Global Investment Challenge',
+        organizer: 'Association of Investment Funds (AIF)',
+        audience: ['大学生', '社会开放'],
+        area: '国际',
+        type: ['投资分析', '模拟交易'],
+        organizer_type: '协会',
+        rating: 'A',
+        description: '全球性投资竞赛，参与者来自全球100+国家和地区',
+        details: `
+            <strong>参赛对象��</strong>全球大学生及投资爱好者<br/>
+            <strong>比赛形式：</strong>组队（3-5人），进行投资组合管理<br/>
+            <strong>赛程：</strong>通常5-6个月<br/>
+            <strong>奖励：</strong>奖金、国际交流机会、行业实习<br/>
+            <strong>特点：</strong>国际化参赛者，多元化投资策略展示
+        `,
+        official_link: 'https://www.aifund.org'
+    },
+
+    // ============ 🏆 国内顶级赛事 ============
+    {
+        id: 3,
+        category: 'domestic-top',
+        name_cn: '中国未来金融分析师大赛',
+        name_en: 'China Future Financial Analyst Competition (CFCA)',
+        organizer: '北京市金融发展促进中心、CFA Institute',
+        audience: ['大学生'],
+        area: '国内',
+        type: ['股票研报', '投资分析'],
+        organizer_type: ['协会', '政府'],
+        rating: 'S',
+        description: '中国顶级高校学生证券投���与金融研究实践赛事',
+        details: `
+            <strong>赛事规模：</strong>2025年参赛学生6000+，来自全球17国<br/>
+            <strong>参赛资格：</strong>全球高校本科、硕博在读学生（不限专业），3-5人组队<br/>
+            <strong>赛程周期：</strong>2月报名 → 3-4月材料提交 → 4月底盲审 → 5月现场决赛<br/>
+            <strong>2026年主题：</strong>金融驱动新质生产力，实体经济创新与协同发展<br/>
+            <strong>比赛环节：</strong>
+            <ul>
+                <li>初赛：盲审（研究报告+视频）</li>
+                <li>决赛：现场路演答辩（8支队伍）</li>
+                <li>评委：行业专家、CFA持证人、金融机构高管</li>
+            </ul>
+            <strong>核心要求：</strong>
+            <ul>
+                <li>深入行业分析、企业研究</li>
+                <li>研究报告质量（前瞻性、创新性、落地性）</li>
+                <li>定量分析、案例建模</li>
+                <li>答辩表达与反应能力</li>
+            </ul>
+            <strong>奖励：</strong>
+            <ul>
+                <li>CFA考试奖学金</li>
+                <li>"面试直通卡"（连接头部券商银行）</li>
+                <li>金融实习推荐</li>
+                <li>"北京市未来金融人才库"存档</li>
+                <li>奖金、证书、行业人脉</li>
+            </ul>
+            <strong>参赛高校：</strong>清华、北大、央财、复旦、上交、浙大等100+高校<br/>
+            <strong>官方链接：</strong><a href="https://cfca.cfa.com.cn/" target="_blank">中国未来金融分析师大赛</a>
+        `,
+        official_link: 'https://cfca.cfa.com.cn/',
+        recommended: true
+    },
+
+    {
+        id: 4,
+        category: 'domestic-top',
+        name_cn: '睿远基金高校证券分析大赛',
+        name_en: 'Ruiyuan Fund University Securities Analysis Championship',
+        organizer: '睿远基金管理有限公司',
+        audience: ['大学生'],
+        area: '国内',
+        type: ['股票研报', '投资分析'],
+        organizer_type: '基金公司',
+        rating: 'S',
+        description: '聚焦价值投资理念的高校学生研究分析比赛',
+        details: `
+            <strong>2026届规模：</strong>400名报名学生，8名晋级总决赛<br/>
+            <strong>赛制设置：</strong>应届生组、非应届生组（分组竞争）<br/>
+            <strong>赛程周期：</strong>初赛、复赛、总决��（通常3-4个月）<br/>
+            <strong>2026年课题：</strong>AI对证券行业的影响分析<br/>
+            <strong>核心理念：</strong>价值投资、前瞻性研究能力培养<br/>
+            <strong>参赛高校：</strong>北京大学、清华大学、上海交通大学、复旦大学、浙江大学等<br/>
+            <strong>奖项设置：</strong>
+            <ul>
+                <li>一等奖（应届组、非应届组各1名）</li>
+                <li>二等奖、三等奖</li>
+                <li>入选公司研究院、投资机会</li>
+            </ul>
+            <strong>官方链接：</strong><a href="https://www.ruiyuanfund.com" target="_blank">睿远基金</a>
+        `,
+        official_link: 'https://www.ruiyuanfund.com',
+        recommended: true
+    },
+
+    // ============ 🎓 大学生赛事 ============
+    {
+        id: 5,
+        category: 'university',
+        name_cn: '全国大学生模拟炒股大赛',
+        name_en: 'National University Mock Trading Championship',
+        organizer: '中国证券业协会、知名券商',
+        audience: ['大学生'],
+        area: '国内',
+        type: ['模拟交易'],
+        organizer_type: ['协会', '券商'],
+        rating: 'A',
+        description: '虚拟资金模拟真实股市环境的大学生投资实践赛事',
+        details: `
+            <strong>参赛对象：</strong>全国大学本科生、研究生<br/>
+            <strong>比赛形式：</strong>个人或团队（2-5人）参赛<br/>
+            <strong>赛程周期：</strong>2-3个月（或一学期）<br/>
+            <strong>虚拟资金：</strong>通常每队100万元模拟资金<br/>
+            <strong>交易范围：</strong>A股、港股、基金等<br/>
+            <strong>排名标准：</strong>
+            <ul>
+                <li>资金收益率（主要指标）</li>
+                <li>风险控制能力</li>
+                <li>持仓合理性</li>
+                <li>持仓稳定性</li>
+            </ul>
+            <strong>分组分赛道：</strong>
+            <ul>
+                <li>本科组 vs 研究生组</li>
+                <li>量化投资组、基本面分析组、ETF组等</li>
+            </ul>
+            <strong>常用平台：</strong>同花顺、东方财富、雪球、益盟操盘手<br/>
+            <strong>奖励：</strong>奖学金、荣誉证书、实习推荐、就业机会
+        `,
+        official_link: 'https://www.sac.net.cn'
+    },
+
+    {
+        id: 6,
+        category: 'university',
+        name_cn: '全国大学生金融精英挑战赛',
+        name_en: 'National University Finance Elite Challenge',
+        organizer: '各省财经类高校联盟',
+        audience: ['大学生'],
+        area: '国内',
+        type: ['投资分析', '模拟交易'],
+        organizer_type: '协会',
+        rating: 'A',
+        description: '金融知识应用与实践综合能力竞赛',
+        details: `
+            <strong>参赛对象：</strong>全国大学生<br/>
+            <strong>比赛形式：</strong>个人笔试 + 团队实战 + 路演答辩<br/>
+            <strong>赛程：</strong>分地区赛、全国赛<br/>
+            <strong>比赛内容：</strong>
+            <ul>
+                <li>金融知识笔试</li>
+                <li>案例分析</li>
+                <li>投资策略设计</li>
+                <li>演讲表现力</li>
+            </ul>
+            <strong>奖励：</strong>国家认证证书、奖学金、就业推荐
+        `,
+        official_link: '#'
+    },
+
+    {
+        id: 7,
+        category: 'university',
+        name_cn: '东方财富杯高校模拟炒股大赛',
+        name_en: 'East Money Cup Mock Trading Championship',
+        organizer: '东方财富网',
+        audience: ['大学生'],
+        area: '国内',
+        type: ['模拟交易'],
+        organizer_type: '券商',
+        rating: 'A',
+        description: '大规模线上模拟交易竞赛平台',
+        details: `
+            <strong>参赛规模：</strong>数万大学生参与<br/>
+            <strong>参赛方式：</strong>个人参赛、团队组队<br/>
+            <strong>赛程：</strong>全年常态化举办，分季度赛、年度赛<br/>
+            <strong>虚拟资金：</strong>50万元起<br/>
+            <strong>特色功能：</strong>
+            <ul>
+                <li>实时行情推送</li>
+                <li>研报工具集成</li>
+                <li>专家评析</li>
+                <li>社区互动</li>
+            </ul>
+            <strong>奖励：</strong>现金奖励、实习机会、证书<br/>
+            <strong>官方链接：</strong><a href="https://www.eastmoney.com" target="_blank">东方财富</a>
+        `,
+        official_link: 'https://www.eastmoney.com'
+    },
+
+    // ============ 📚 中学生赛事 ============
+    {
+        id: 8,
+        category: 'highschool',
+        name_cn: 'SIC中学生投资挑战赛',
+        name_en: 'Student Investment Challenge (SIC)',
+        organizer: 'CEE (美国经济教育协会)、ACME (美中经济学会)',
+        audience: ['中学生'],
+        area: '国际',
+        type: ['模拟交易', '投资分析'],
+        organizer_type: '协会',
+        rating: 'S',
+        description: '面向全国6-12年级学生的投资实践与财经教育平台',
+        details: `
+            <strong>适龄范围：</strong>小学6年级 - 高中12年级<br/>
+            <strong>赛制设置：</strong>
+            <ul>
+                <li>初级组：个人赛，线上模拟炒股</li>
+                <li>高级组：2-4人团队，股票操作+研究报告+演讲</li>
+            </ul>
+            <strong>赛程周期：</strong>春季赛、秋季赛（每年两次）<br/>
+            <strong>比赛环节：</strong>
+            <ol>
+                <li>线上模拟交易（4-6周）</li>
+                <li>投资策略报告撰写</li>
+                <li>金融知识与能力测评</li>
+                <li>投资演讲答辩</li>
+            </ol>
+            <strong>晋级制度：</strong>初级站 → 全球站 → 全球财经峰会<br/>
+            <strong>核心价值：</strong>
+            <ul>
+                <li>投资分析与风险管理实战体验</li>
+                <li>ESG (环保、社会、治理)理念培养</li>
+                <li>升学背书（申请名校加分）</li>
+                <li>国际交流机会</li>
+            </ul>
+            <strong>官方链接：</strong><a href="https://studentinvestmentchallenge.org.cn/" target="_blank">SIC官方网站</a>
+        `,
+        official_link: 'https://studentinvestmentchallenge.org.cn/',
+        recommended: true
+    },
+
+    {
+        id: 9,
+        category: 'highschool',
+        name_cn: '中国中学生财经素养竞赛',
+        name_en: 'China Secondary School Financial Literacy Competition',
+        organizer: '中国教育学会、全国中学生组织',
+        audience: ['中学生'],
+        area: '国内',
+        type: ['投资分析', '股票研报'],
+        organizer_type: ['协会', '政府'],
+        rating: 'B',
+        description: '中学阶段财经知识与投资素养综合评测',
+        details: `
+            <strong>参赛对象：</strong>中学在校学生（初中、高中）<br/>
+            <strong>比赛形式：</strong>笔试 + 上机测试<br/>
+            <strong>赛程：</strong>通常在学年内举办<br/>
+            <strong>考察内容：</strong>
+            <ul>
+                <li>金融基础知识</li>
+                <li>投资理论应用</li>
+                <li>案例分析能力</li>
+                <li>经济时事理解</li>
+            </ul>
+            <strong>奖励：</strong>证书、奖学金、推荐资源
+        `,
+        official_link: '#'
+    },
+
+    // ============ 👥 社会开放赛事 ============
+    {
+        id: 10,
+        category: 'public',
+        name_cn: '券中实盘交易大赛',
+        name_en: 'QuanZhong Real Trading Championship',
+        organizer: '怀新投资、券商中国、数据宝等',
+        audience: ['大学生', '社会开放'],
+        area: '国内',
+        type: ['实盘交易'],
+        organizer_type: ['券商'],
+        rating: 'A',
+        description: '真金白银实盘交易竞赛，全民参与的投资大舞台',
+        details: `
+            <strong>参赛资格：</strong>全社会投资者，无学历限制<br/>
+            <strong>参赛方式：</strong>个人参赛<br/>
+            <strong>赛程周期：</strong>2025年6月9日-12月8日，报名截止7月20日<br/>
+            <strong>参赛资金：</strong>真实资金投入
+            <ul>
+                <li>轻量组：1万-50万元</li>
+                <li>重量组：50万元及以上</li>
+            </ul>
+            <strong>成绩排名：</strong>综合分计算
+            <ul>
+                <li>总收益率</li>
+                <li>胜率</li>
+                <li>最大回撤</li>
+                <li>收益回撤比</li>
+            </ul>
+            <strong>报名通道：</strong>
+            <ul>
+                <li>券中社官网/APP</li>
+                <li>AI股宝微信小程序</li>
+                <li>各主流券商</li>
+            </ul>
+            <strong>参赛高手背景：</strong>中国银河、东方财富、招商证券、国金证券等<br/>
+            <strong>奖励：</strong>现金奖励、排名荣誉、交易策略展示<br/>
+            <strong>官方链接：</strong><a href="https://www.quanzhong.com" target="_blank">券中社</a>
+        `,
+        official_link: 'https://www.quanzhong.com',
+        recommended: true
+    },
+
+    {
+        id: 11,
+        category: 'public',
+        name_cn: '同花顺模拟炒股大赛',
+        name_en: 'Tonghuashun Mock Trading Championship',
+        organizer: '同花顺软件股份有限公司',
+        audience: ['社会开放'],
+        area: '国内',
+        type: ['模拟交易'],
+        organizer_type: '券商',
+        rating: 'B',
+        description: '国内最大规模的模拟交易比赛平台',
+        details: `
+            <strong>参赛对象：</strong>全社会用户<br/>
+            <strong>比赛形式：</strong>虚拟资金模拟交易<br/>
+            <strong>赛程：</strong>全年常态化举办<br/>
+            <strong>参赛规模：</strong>数百万参与者<br/>
+            <strong>虚拟资金：</strong>100万元<br/>
+            <strong>交易范围：</strong>A股、港股、美股<br/>
+            <strong>奖励：</strong>排名证书、社区荣誉<br/>
+            <strong>官方链接：</strong><a href="https://www.10jqka.com.cn" target="_blank">同花顺</a>
+        `,
+        official_link: 'https://www.10jqka.com.cn'
+    },
+
+    {
+        id: 12,
+        category: 'public',
+        name_cn: '雪球模拟炒股大赛',
+        name_en: 'Snowball Mock Trading Championship',
+        organizer: '雪球',
+        audience: ['社会开放'],
+        area: '国内',
+        type: ['模拟交易'],
+        organizer_type: '券商',
+        rating: 'B',
+        description: '投资者社区平台的交互式投资竞赛',
+        details: `
+            <strong>参赛对象：</strong>雪球社区用户<br/>
+            <strong>比赛形式：</strong>模拟交易 + 社区互动<br/>
+            <strong>赛程：</strong>定期举办<br/>
+            <strong>特色：</strong>
+            <ul>
+                <li>投资交流社区</li>
+                <li>高手策略分享</li>
+                <li>实时讨论互动</li>
+                <li>直播解盘</li>
+            </ul>
+            <strong>官方链接：</strong><a href="https://xueqiu.com" target="_blank">雪球</a>
+        `,
+        official_link: 'https://xueqiu.com'
+    },
+
+    // ============ 🏅 省级/校级赛事 ============
+    {
+        id: 13,
+        category: 'regional',
+        name_cn: '北京大学生模拟炒股大赛',
+        name_en: 'Beijing University Students Mock Trading Championship',
+        organizer: '北京市教委、北京市证券业协会',
+        audience: ['大学生'],
+        area: '国内',
+        type: ['模拟交易'],
+        organizer_type: ['政府', '协会'],
+        rating: 'B',
+        description: '北京地区的高校学生投资竞赛',
+        details: `
+            <strong>参赛范围：</strong>北京市高等院校学生<br/>
+            <strong>赛程周期：</strong>每学年举办一次<br/>
+            <strong>虚拟资金：</strong>50-100万元<br/>
+            <strong>排名范围：</strong>地区级别<br/>
+            <strong>奖励：</strong>区级证书、奖学金、实习推荐
+        `,
+        official_link: '#'
+    },
+
+    {
+        id: 14,
+        category: 'regional',
+        name_cn: '上海财经大学投资分析大赛',
+        name_en: 'Shanghai University of Finance and Economics Investment Analysis Championship',
+        organizer: '上海财经大学',
+        audience: ['大学生'],
+        area: '国内',
+        type: ['投资分析', '股票研报'],
+        organizer_type: '协会',
+        rating: 'B',
+        description: '校级大学生投资研究竞赛',
+        details: `
+            <strong>参赛对象：</strong>上海财大全体学生<br/>
+            <strong>比赛形式：</strong>研究报告 + 答辩<br/>
+            <strong>赛程：</strong>每年1-2次<br/>
+            <strong>课题范围：</strong>证券投资、资产配置、基金研究等<br/>
+            <strong>奖励：</strong>校级荣誉、奖学金
+        `,
+        official_link: '#'
+    },
+
+    {
+        id: 15,
+        category: 'regional',
+        name_cn: '清华大学金融科技创新竞赛',
+        name_en: 'Tsinghua University FinTech Innovation Challenge',
+        organizer: '清华大学',
+        audience: ['大学生'],
+        area: '国内',
+        type: ['投资分析', '模拟交易'],
+        organizer_type: '协会',
+        rating: 'B',
+        description: '聚焦金融科技应用的校级竞赛',
+        details: `
+            <strong>参赛对象：</strong>清华大学学生<br/>
+            <strong>创新方向：</strong>
+            <ul>
+                <li>量化投资策略</li>
+                <li>AI投资分析</li>
+                <li>区块链应用</li>
+                <li>金融科技工具</li>
+            </ul>
+            <strong>赛程：</strong>每学年举办<br/>
+            <strong>奖励：</strong>校级荣誉、创业资金支持
+        `,
+        official_link: '#'
+    }
+];
+
+// 导出数据
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { competitionsData };
+}
